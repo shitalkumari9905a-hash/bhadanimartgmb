@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhadani Mart — Apna Experience Share Karein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream-950:#1C1508;
+    --brown-900:#2A1F0E;
+    --brown-800:#3A2C14;
+    --card:#FFF9EC;
+    --yellow:#F5B301;
+    --yellow-deep:#D99400;
+    --green:#3E8E5B;
+    --ink:#2A1F0E;
+    --muted:#8A7756;
+    --line:rgba(217,148,0,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(245,179,1,0.16), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(62,142,91,0.10), transparent 55%),
+      var(--cream-950);
+    color:var(--card);
+    font-family:'Manrope', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    line-height:1.5;
+  }
+  .wrap{ width:100%; max-width:520px; }
+
+  .trace{
+    width:100%;
+    height:22px;
+    margin-bottom:18px;
+    opacity:0.6;
+  }
+
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Sora', sans-serif;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--yellow);
+    margin-bottom:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--yellow);
+    box-shadow:0 0 8px 2px rgba(245,179,1,0.6);
+  }
+
+  h1{
+    font-family:'Sora', sans-serif;
+    font-weight:800;
+    font-size:clamp(28px,7vw,38px);
+    margin:0 0 4px 0;
+    letter-spacing:-0.01em;
+    color:var(--card);
+  }
+  .sub{
+    color:#C9B98A;
+    font-size:14.5px;
+    margin-bottom:28px;
+  }
+
+  .card{
+    background:linear-gradient(160deg, var(--card), #FBEFD3);
+    border:1px solid rgba(217,148,0,0.3);
+    border-radius:18px;
+    padding:28px 24px;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+    position:relative;
+    overflow:hidden;
+    color:var(--ink);
+  }
+  .card::after{
+    content:"";
+    position:absolute; top:-40%; right:-20%;
+    width:220px;height:220px;
+    background:radial-gradient(circle, rgba(245,179,1,0.18), transparent 70%);
+    pointer-events:none;
+  }
+
+  .prompt{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    margin:0 0 20px 0;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  .stars{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .star-btn{
+    background:none; border:none; cursor:pointer;
+    padding:6px;
+    transition:transform 0.15s ease;
+  }
+  .star-btn:hover{ transform:translateY(-3px) scale(1.08); }
+  .star-btn:focus-visible{ outline:2px solid var(--green); outline-offset:4px; border-radius:6px; }
+  .star-btn svg{ width:38px; height:38px; display:block; }
+  .star-btn path{
+    fill:none;
+    stroke:var(--yellow-deep);
+    stroke-width:1.6;
+    transition:fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease;
+  }
+  .star-btn.lit path{
+    fill:var(--yellow);
+    stroke:var(--yellow-deep);
+    filter:drop-shadow(0 0 6px rgba(245,179,1,0.8));
+  }
+
+  .star-label{
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    height:18px;
+    margin-bottom:8px;
+  }
+
+  .panel{ display:none; margin-top:22px; animation:rise 0.35s ease; }
+  .panel.show{ display:block; }
+  @keyframes rise{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  .review-box{
+    background:#FFFFFF;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px;
+    font-size:14.5px;
+    color:var(--ink);
+    margin-bottom:16px;
+    position:relative;
+  }
+  .review-box::before{
+    content:"“";
+    font-family:'Sora',sans-serif;
+    font-size:40px;
+    color:var(--yellow-deep);
+    position:absolute;
+    top:-6px; left:10px;
+    opacity:0.55;
+  }
+  .review-text{ padding-left:14px; }
+
+  .btn{
+    width:100%;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    padding:13px 16px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    transition:filter 0.15s ease, transform 0.1s ease;
+    text-decoration:none;
+    box-sizing:border-box;
+  }
+  .btn:active{ transform:scale(0.98); }
+  .btn-google{
+    background:var(--yellow);
+    color:#2A1F0E;
+  }
+  .btn-google:hover{ filter:brightness(1.06); }
+
+  .hint{
+    font-size:12.5px;
+    color:var(--muted);
+    text-align:center;
+    margin-top:10px;
+  }
+
+  .feedback-intro{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:16px;
+    text-align:center;
+  }
+  textarea, input[type=text], input[type=tel]{
+    width:100%;
+    background:#FFFFFF;
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-size:14.5px;
+    padding:12px;
+    margin-bottom:12px;
+    resize:vertical;
+  }
+  textarea{ min-height:90px; }
+  textarea:focus, input:focus{ outline:2px solid var(--green); outline-offset:1px; }
+  .btn-feedback{
+    background:var(--green);
+    color:#EAF7EE;
+  }
+  .btn-feedback:hover{ filter:brightness(1.08); }
+
+  .reset-link{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+    color:var(--muted);
+    text-decoration:underline;
+    cursor:pointer;
+    background:none;
+    border:none;
+    font-family:'Manrope',sans-serif;
+  }
+
+  footer{
+    text-align:center;
+    color:#C9B98A;
+    font-size:12px;
+    margin-top:22px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <svg class="trace" viewBox="0 0 500 22" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 11 H120 L135 4 H260 L275 18 H500" stroke="#F5B301" stroke-width="1.4" fill="none"/>
+    <circle cx="120" cy="11" r="3" fill="#F5B301"/>
+    <circle cx="275" cy="18" r="3" fill="#3E8E5B"/>
+  </svg>
+
+  <div class="eyebrow">Bhadani Mart · Grocery Store</div>
+  <h1>Bhadani Mart</h1>
+  <div class="sub">Aapka experience hamare liye zaroori hai — 30 second lagenge.</div>
+
+  <div class="card">
+    <p class="prompt" id="promptText">Aapko hamari service kaisi lagi?</p>
+
+    <div class="stars" id="starRow">
+      <button class="star-btn" data-val="1" aria-label="1 star"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.7-5.1 4.7 1.5 6.8L12 17.6 5.8 21l1.5-6.8-5.1-4.7 6.9-.7z"/></svg></button>
+      <button class="star-btn" data-val="2" aria-label="2 star"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.7-5.1 4.7 1.5 6.8L12 17.6 5.8 21l1.5-6.8-5.1-4.7 6.9-.7z"/></svg></button>
+      <button class="star-btn" data-val="3" aria-label="3 star"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.7-5.1 4.7 1.5 6.8L12 17.6 5.8 21l1.5-6.8-5.1-4.7 6.9-.7z"/></svg></button>
+      <button class="star-btn" data-val="4" aria-label="4 star"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.7-5.1 4.7 1.5 6.8L12 17.6 5.8 21l1.5-6.8-5.1-4.7 6.9-.7z"/></svg></button>
+      <button class="star-btn" data-val="5" aria-label="5 star"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.7-5.1 4.7 1.5 6.8L12 17.6 5.8 21l1.5-6.8-5.1-4.7 6.9-.7z"/></svg></button>
+    </div>
+    <div class="star-label" id="starLabel"></div>
+
+    <!-- Positive path: 4-5 stars -->
+    <div class="panel" id="panelPositive">
+      <div class="review-box">
+        <div class="review-text" id="reviewText"></div>
+      </div>
+      <button class="btn btn-google" id="googleBtn">Google Par Post Karein →</button>
+      <div class="hint">Click karte hi review copy ho jayegi aur Google page khul jayega — wahan sirf paste (Ctrl+V ya press-and-hold) karke submit kar dena.</div>
+    </div>
+
+    <!-- Negative path: 1-3 stars -->
+    <div class="panel" id="panelNegative">
+      <div class="feedback-intro">Hume afsos hai. Seedha humein bataiye — hum sudhaar karenge.</div>
+      <input type="text" id="fbName" placeholder="Aapka naam">
+      <input type="tel" id="fbPhone" placeholder="Mobile number (optional)">
+      <textarea id="fbMsg" placeholder="Kya problem hui? Detail mein bataiye..."></textarea>
+      <button class="btn btn-feedback" id="sendFeedbackBtn">Feedback Bhejein (WhatsApp)</button>
+    </div>
+
+    <button class="reset-link" id="resetBtn" style="display:none;">Dobara rate karein</button>
+  </div>
+
+  <footer>Bhadani Mart · Grocery Store</footer>
+</div>
+
+<script>
+  // TODO: Replace with Bhadani Mart's actual Google Place ID once you share the Maps link
+  const GMB_REVIEW_URL = "https://search.google.com/local/writereview?placeid=REPLACE_WITH_BHADANI_MART_PLACE_ID";
+  const SHOP_WHATSAPP = "918507022749";
+
+  const reviewVariants = [
+    "Bhadani Mart se grocery lena hamesha ek accha experience raha hai. Sabhi tarah ke grocery products ek hi jagah mil jaate hain, wo bhi genuine aur reasonable price mein. Highly recommended!",
+    "Bahut hi accha grocery store hai — daily needs ka har item mil jaata hai. Staff ka behaviour helpful raha aur billing bhi jaldi ho jaati hai.",
+    "Best grocery shop! Fresh aur genuine products, fair price aur wide variety. Puri family yahin se grocery shopping karti hai.",
+    "Store clean hai aur products ki quality accha hai. Prices bhi market ke hisaab se reasonable hain. Zaroor recommend karunga."
+  ];
+
+  const starRow = document.getElementById('starRow');
+  const starLabel = document.getElementById('starLabel');
+  const promptText = document.getElementById('promptText');
+  const panelPositive = document.getElementById('panelPositive');
+  const panelNegative = document.getElementById('panelNegative');
+  const resetBtn = document.getElementById('resetBtn');
+  const reviewText = document.getElementById('reviewText');
+  const googleBtn = document.getElementById('googleBtn');
+  const sendFeedbackBtn = document.getElementById('sendFeedbackBtn');
+
+  const labels = {1:"Bahut kharab", 2:"Kharab", 3:"Theek-thaak", 4:"Accha", 5:"Zabardast!"};
+  let selected = 0;
+  let chosenReview = "";
+
+  function paintStars(val){
+    document.querySelectorAll('.star-btn').forEach(btn=>{
+      const v = parseInt(btn.dataset.val);
+      btn.classList.toggle('lit', v <= val);
+    });
+  }
+
+  function handleSelect(val){
+    selected = val;
+    paintStars(val);
+    starLabel.textContent = labels[val];
+    promptText.style.display = 'none';
+    starRow.style.pointerEvents = 'none';
+    starRow.style.opacity = '0.85';
+    resetBtn.style.display = 'block';
+
+    if(val >= 4){
+      panelNegative.classList.remove('show');
+      chosenReview = reviewVariants[Math.floor(Math.random()*reviewVariants.length)];
+      reviewText.textContent = chosenReview;
+      panelPositive.classList.add('show');
+    } else {
+      panelPositive.classList.remove('show');
+      panelNegative.classList.add('show');
+    }
+  }
+
+  starRow.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.star-btn');
+    if(!btn) return;
+    handleSelect(parseInt(btn.dataset.val));
+  });
+
+  googleBtn.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(chosenReview);
+    }catch(err){
+      const ta = document.createElement('textarea');
+      ta.value = chosenReview;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    googleBtn.textContent = "Copied ✓ Google khul raha hai...";
+    setTimeout(()=>{
+      window.open(GMB_REVIEW_URL, '_blank', 'noopener');
+      googleBtn.textContent = "Google Par Post Karein →";
+    }, 400);
+  });
+
+  sendFeedbackBtn.addEventListener('click', ()=>{
+    const name = document.getElementById('fbName').value.trim();
+    const phone = document.getElementById('fbPhone').value.trim();
+    const msg = document.getElementById('fbMsg').value.trim();
+    if(!msg){
+      document.getElementById('fbMsg').focus();
+      return;
+    }
+    const text = `Naya Feedback (${selected} star)%0A%0ANaam: ${encodeURIComponent(name||'-')}%0APhone: ${encodeURIComponent(phone||'-')}%0AMessage: ${encodeURIComponent(msg)}`;
+    window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${text}`, '_blank');
+  });
+
+  resetBtn.addEventListener('click', ()=>{
+    selected = 0;
+    paintStars(0);
+    starLabel.textContent = '';
+    promptText.style.display = 'block';
+    starRow.style.pointerEvents = 'auto';
+    starRow.style.opacity = '1';
+    panelPositive.classList.remove('show');
+    panelNegative.classList.remove('show');
+    resetBtn.style.display = 'none';
+    document.getElementById('fbName').value='';
+    document.getElementById('fbPhone').value='';
+    document.getElementById('fbMsg').value='';
+  });
+</script>
+</body>
+</html>
